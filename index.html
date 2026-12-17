@@ -50,7 +50,7 @@ img{max-width:100%}
 body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55;
   -webkit-text-size-adjust:100%;}
 *{box-sizing:border-box}
-.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 92px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:14px;}
@@ -215,12 +215,136 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 @media (prefers-reduced-motion:no-preference){.chip,.btn{transition:background .15s,color .15s,border-color .15s}}
 @media (max-width:430px){ .g3{grid-template-columns:1fr 1fr} }
 @media (max-width:360px){ .g2,.g3{grid-template-columns:1fr} }
+
+/* 排場次入口與懸浮視窗 */
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.card-head > h2{font-family:var(--f-display);font-weight:600;font-size:21px;margin:0;
+  display:flex;align-items:center;gap:8px;color:var(--ink)}
+.card-head > h2::before{content:"";width:3px;height:19px;background:var(--court);border-radius:2px}
+.chip.rot-open{background:var(--court-soft);color:var(--court);border-color:transparent}
+.rot-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;
+  width:56px;height:56px;border-radius:50%;border:none;
+  background:var(--court);color:var(--panel);
+  font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(15,20,18,.22);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.rot-fab:focus-visible{outline:2px solid var(--court);outline-offset:3px}
+.rot-lock{overflow:hidden}
+.rot-overlay{position:fixed;inset:0;z-index:45;background:rgba(15,20,18,.48);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;touch-action:none}
+.rot-overlay.is-open{opacity:1}
+.rot-sheet{width:100%;max-width:760px;max-height:88vh;max-height:88dvh;
+  background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-bottom:none;border-radius:20px 20px 0 0;
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(100%);touch-action:auto}
+.rot-overlay.is-open .rot-sheet{transform:translateY(0)}
+.rot-handle{width:40px;height:4px;border-radius:999px;background:var(--line);
+  margin:10px auto 2px;flex:none}
+.rot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 16px 12px;border-bottom:1px solid var(--line);flex:none}
+.rot-head h2{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0;
+  display:flex;align-items:center;gap:8px;color:var(--ink)}
+.rot-head h2::before{content:"";width:3px;height:20px;background:var(--court);border-radius:2px}
+.rot-close{font-family:var(--f-display);font-weight:600;font-size:15.5px;
+  background:var(--field);color:var(--ink-2);border:1px solid transparent;border-radius:999px;
+  padding:6px 14px;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rot-close:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.rot-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:14px;min-width:0}
+.rot-date-warn{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--cork-soft);color:var(--cork);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.rot-date-warn button{font-family:var(--f-display);font-weight:600;font-size:14.5px;
+  background:transparent;border:1px solid var(--cork);color:var(--cork);border-radius:999px;
+  padding:4px 14px;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rot-date-warn button:focus-visible{outline:2px solid var(--cork);outline-offset:2px}
+.rot-cur{background:var(--court-soft);border-radius:var(--radius);padding:16px;
+  display:flex;flex-direction:column;gap:12px;min-width:0}
+.rot-cur-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rot-round{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.04em;
+  color:var(--court);font-variant-numeric:tabular-nums}
+.rot-cur-hint{margin:0;font-size:14px;color:var(--court);line-height:1.45}
+.rot-match{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.rot-team{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  width:100%;min-width:0}
+.rot-name{font-size:22px;font-weight:700;color:var(--ink);line-height:1.35;
+  overflow-wrap:anywhere;word-break:break-word;text-align:center;max-width:100%}
+.rot-plus{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--court);flex:none}
+.rot-vs{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.12em;
+  color:var(--court);opacity:.85;padding:2px 0}
+.rot-slot{font-family:var(--f-body);font-size:19px;font-weight:700;color:var(--ink);
+  background:var(--panel);border:2px dashed var(--court);border-radius:12px;
+  padding:8px 14px;min-height:44px;cursor:pointer;max-width:100%;
+  overflow-wrap:anywhere;word-break:break-word;text-align:center;
+  -webkit-tap-highlight-color:transparent}
+.rot-slot.is-selected{background:var(--cork-soft);border:2px solid var(--cork);color:var(--cork)}
+.rot-slot:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.rot-picker{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rot-picker-title{margin:0;font-size:14px;color:var(--ink-2)}
+.rot-picker .chip{max-width:100%;overflow-wrap:anywhere;word-break:break-word;height:auto}
+.rot-empty{margin:4px 0;font-size:16px;font-weight:500;color:var(--court);text-align:center}
+.rot-cur-acts{display:flex;gap:8px;margin-top:2px}
+.rot-cur-acts .btn{flex:1;min-width:0}
+.rot-cur-acts .btn.rot-swap-btn{flex:0 0 auto;min-width:88px}
+.rot-next{background:var(--field);border-radius:12px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;min-width:0}
+.rot-next-label{font-family:var(--f-display);font-weight:600;font-size:14px;
+  letter-spacing:.04em;color:var(--ink-2)}
+.rot-next-match{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  font-size:16px;font-weight:500;color:var(--ink);min-width:0}
+.rot-next-team{overflow-wrap:anywhere;word-break:break-word;text-align:center;max-width:100%}
+.rot-next-vs{font-family:var(--f-display);font-weight:700;font-size:13.5px;color:var(--ink-2);flex:none}
+.rot-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rot-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rot-sec-head h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--ink)}
+.rot-sec-meta{font-family:var(--f-display);font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rot-roster{display:flex;flex-direction:column;gap:8px}
+.rot-prow{display:flex;align-items:center;gap:8px;background:var(--field);
+  border-radius:12px;padding:8px 10px;min-width:0}
+.rot-prow.is-out{opacity:.65}
+.rot-pname{flex:1 1 auto;min-width:0;font-weight:500;font-size:16.5px;color:var(--ink);
+  overflow-wrap:anywhere;word-break:break-word}
+.rot-pcount{font-family:var(--f-display);font-size:14.5px;color:var(--ink-2);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.rot-toggle{display:flex;gap:4px;flex:none}
+.rot-toggle .chip{min-height:38px;padding:4px 11px;font-size:14.5px;background:var(--panel)}
+.rot-toggle .chip[aria-pressed="true"]{background:var(--court-soft);color:var(--court);border-color:var(--court)}
+.rot-toggle .chip.danger[aria-pressed="true"]{background:var(--cork-soft);color:var(--cork);border-color:var(--cork)}
+.rot-stats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rot-srow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.rot-srow:last-child{border-bottom:none}
+.rot-sname{flex:1 1 auto;min-width:0;font-weight:500;overflow-wrap:anywhere;word-break:break-word}
+.rot-sremoved{font-size:13px;color:var(--ink-2);margin-left:6px;font-weight:400}
+.rot-sval{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--ink);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.rot-foot{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.rot-foot-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rot-foot-btns .chip{flex:1 1 auto}
+.rot-foot-btns .chip:disabled{opacity:.45;cursor:not-allowed}
+.rot-confirm{display:flex;flex-direction:column;gap:8px;background:var(--cork-soft);
+  color:var(--cork);border:1px solid var(--cork);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.rot-confirm-acts{display:flex;gap:8px}
+.rot-confirm-acts .btn{flex:1;min-height:42px;padding:8px 12px;font-size:15.5px}
+.btn.cork{background:var(--cork);color:var(--panel)}
+.rot-overlay button.is-pressed,#rotOpenBtn.is-pressed,#rotFab.is-pressed{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){
+  .rot-overlay{transition:opacity .22s ease-out}
+  .rot-sheet{transition:transform .22s ease-out}
+  .rot-slot,.rot-close,.rot-fab,.rot-date-warn button{transition:transform .12s,background .15s,color .15s,border-color .15s}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="head">
-    <p class="by">發球魔術師製作<span class="ver">v2.7</span></p>
+    <p class="by">發球魔術師製作<span class="ver">v2.8</span></p>
     <h1>羽球分帳</h1>
   </header>
   <div class="rule"></div>
@@ -309,7 +433,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </section>
 
   <section class="card">
-    <h2>球友</h2>
+    <div class="card-head">
+      <h2>球友</h2>
+      <button type="button" class="chip rot-open" id="rotOpenBtn">排場次</button>
+    </div>
     <p class="hint">預設全場。只打一段的人，按「自訂」填進場／離場時間。</p>
     <div class="roster" id="roster"></div>
     <div class="add">
@@ -395,12 +522,167 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     </ol>
     <p>按「存檔」才會留下紀錄，存在這支手機的瀏覽器裡，名稱是 <b>save</b>。日期＋場地＋時段相同的場次會覆蓋同一筆，不會越存越亂，最多保留 200 場。</p>
     <p>要搬到雲端就用「匯出 CSV / JSON」。按下去會跳出儲存視窗，位置由你選：存到「檔案」App、iCloud 雲碟、Google Drive，或直接傳給自己都可以。<b>CSV</b> 是一位球友一列，丟進 Google 試算表就能排序加總；<b>JSON</b> 是完整備份，換手機後用「匯入 JSON」就能整包還原，同場次會以檔案裡的為準。</p>
+    <p>排場次：在球友區按「排場次」，雙打 1 面場，自動排誰跟誰一隊，有人離場或換人會重新排，結尾可看每人上場次數。只存在這支手機。</p>
     <p>場次設定與常用名單是另外自動記住的，要清掉<button type="button" class="chip" id="wipe">按這裡重設</button>（存檔紀錄不受影響）。</p>
   </details>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 
+<button type="button" class="rot-fab" id="rotFab" aria-label="排場次" hidden>排</button>
+
+<div class="rot-overlay" id="rotOverlay" hidden>
+  <div class="rot-sheet" id="rotSheet" role="dialog" aria-modal="true" aria-labelledby="rotTitle">
+    <div class="rot-handle" aria-hidden="true"></div>
+    <div class="rot-head">
+      <h2 id="rotTitle">排場次</h2>
+      <button type="button" class="rot-close" id="rotCloseBtn" aria-label="關閉排場次">關閉 ×</button>
+    </div>
+    <div class="rot-body" id="rotBody">
+      <div class="rot-date-warn" id="rotDateWarn" hidden>
+        <span id="rotDateWarnText"></span>
+        <button type="button" id="rotStartTodayBtn">開始今天的新場次</button>
+      </div>
+
+      <section class="rot-cur" id="rotCurCard" aria-label="這一場">
+        <div class="rot-cur-top">
+          <span class="rot-round" id="rotRound">第 1 場</span>
+        </div>
+        <p class="rot-cur-hint" id="rotSwapHint" hidden></p>
+        <div class="rot-match" id="rotCurMatch"></div>
+        <div class="rot-picker" id="rotBenchPicker" hidden></div>
+        <div class="rot-cur-acts" id="rotCurActs">
+          <button type="button" class="btn" id="rotDoneBtn">這場打完，下一場</button>
+          <button type="button" class="btn ghost rot-swap-btn" id="rotSwapBtn">換人</button>
+        </div>
+      </section>
+
+      <section class="rot-next" id="rotNextCard" aria-label="下一場" hidden>
+        <div class="rot-next-label" id="rotNextLabel">下一場預告</div>
+        <div class="rot-next-match" id="rotNextMatch"></div>
+      </section>
+
+      <section class="rot-sec" aria-label="名單">
+        <div class="rot-sec-head">
+          <h3>名單</h3>
+          <span class="rot-sec-meta" id="rotRosterMeta"></span>
+        </div>
+        <div class="rot-roster" id="rotRoster"></div>
+      </section>
+
+      <section class="rot-sec" aria-label="每人上場次數">
+        <div class="rot-sec-head">
+          <h3>每人上場次數</h3>
+          <span class="rot-sec-meta" id="rotStatsMeta"></span>
+        </div>
+        <div class="rot-stats" id="rotStats"></div>
+      </section>
+
+      <div class="rot-foot">
+        <div class="rot-foot-btns">
+          <button type="button" class="chip" id="rotUndoBtn">上一場打錯了，退回</button>
+          <button type="button" class="chip danger" id="rotResetBtn">全部重新開始</button>
+        </div>
+        <div class="rot-confirm" id="rotResetConfirm" hidden>
+          <span>確定要清除今天的場次紀錄嗎？分帳資料不會受影響。</span>
+          <div class="rot-confirm-acts">
+            <button type="button" class="btn ghost" id="rotResetCancel">取消</button>
+            <button type="button" class="btn cork" id="rotResetOk">確定重新開始</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+// ===== 對戰排程（雙打、1 面場地）MatchScheduler v1 =====
+// 純函式，不碰畫面與儲存；index.html 原樣貼入使用。
+// players: [{id, name, active(bool), baseline(number, 晚到補的基準場數)}]
+// history: 已打完或進行中的場次 [{a:[id,id], b:[id,id]}]（依時間順序）
+// 回傳下一場 {a:[id,id], b:[id,id]}；可上場人數 < 4 回傳 null
+const MatchScheduler = (function () {
+  function key(x, y) { return x < y ? x + '|' + y : y + '|' + x; }
+  function stats(players, history) {
+    const s = {};
+    players.forEach(function (p) { s[p.id] = { played: 0, last: -1, streak: 0 }; });
+    const partner = {}, oppo = {};
+    history.forEach(function (m, i) {
+      const four = m.a.concat(m.b);
+      four.forEach(function (id) { if (s[id]) { s[id].played++; s[id].last = i; } });
+      partner[key(m.a[0], m.a[1])] = (partner[key(m.a[0], m.a[1])] || 0) + 1;
+      partner[key(m.b[0], m.b[1])] = (partner[key(m.b[0], m.b[1])] || 0) + 1;
+      m.a.forEach(function (x) { m.b.forEach(function (y) { oppo[key(x, y)] = (oppo[key(x, y)] || 0) + 1; }); });
+    });
+    // 連續上場數
+    players.forEach(function (p) {
+      let k = 0;
+      for (let i = history.length - 1; i >= 0; i--) {
+        const m = history[i];
+        if (m.a.indexOf(p.id) >= 0 || m.b.indexOf(p.id) >= 0) k++; else break;
+      }
+      s[p.id].streak = k;
+    });
+    return { s: s, partner: partner, oppo: oppo };
+  }
+  function combos(arr, k) {
+    const out = [];
+    (function rec(start, cur) {
+      if (cur.length === k) { out.push(cur.slice()); return; }
+      for (let i = start; i < arr.length; i++) { cur.push(arr[i]); rec(i + 1, cur); cur.pop(); }
+    })(0, []);
+    return out;
+  }
+  // 晚到或回場的人：基準場數＝目前在場者的最少場數（不讓他一回來就連打，也不讓他一直等）
+  function baselineFor(players, history) {
+    const st = stats(players, history).s;
+    const act = players.filter(function (p) { return p.active; });
+    if (!act.length) return 0;
+    return Math.min.apply(null, act.map(function (p) { return st[p.id].played + (p.baseline || 0); }));
+  }
+  function next(players, history, rnd) {
+    rnd = rnd || Math.random;
+    const act = players.filter(function (p) { return p.active; });
+    if (act.length < 4) return null;
+    const T = stats(players, history), n = history.length;
+    const eff = function (id) { const p = players.find(function (q) { return q.id === id; }); return T.s[id].played + (p.baseline || 0); };
+    const rest = function (id) { return T.s[id].last < 0 ? n + 1 : n - 1 - T.s[id].last; };
+    const jitter = {};
+    act.forEach(function (p) { jitter[p.id] = rnd() * 0.01; });
+    // 候選：依場數少、休息久排序，取前 8 人列舉
+    const sorted = act.map(function (p) { return p.id; }).sort(function (x, y) {
+      return (eff(x) - eff(y)) || (rest(y) - rest(x)) || (jitter[x] - jitter[y]);
+    });
+    const pool = sorted.slice(0, Math.min(8, sorted.length));
+    const lastFour = n ? history[n - 1].a.concat(history[n - 1].b).sort().join(',') : '';
+    let best = null, bestScore = Infinity;
+    combos(pool, 4).forEach(function (four) {
+      let base = 0;
+      four.forEach(function (id) {
+        base += eff(id) * 1000;               // 場數少的優先（最重要）
+        base -= Math.min(rest(id), 6) * 40;   // 休息久的優先
+        if (T.s[id].streak >= 2) base += 300 * (T.s[id].streak - 1); // 避免連打太多場
+        base += jitter[id];
+      });
+      if (four.slice().sort().join(',') === lastFour && act.length > 4) base += 500;
+      const [p, q, r, t] = four;
+      [[[p, q], [r, t]], [[p, r], [q, t]], [[p, t], [q, r]]].forEach(function (sp) {
+        const A = sp[0], B = sp[1];
+        let pen = ((T.partner[key(A[0], A[1])] || 0) + (T.partner[key(B[0], B[1])] || 0)) * 120;
+        A.forEach(function (x) { B.forEach(function (y) { pen += (T.oppo[key(x, y)] || 0) * 25; }); });
+        if (n) { // 跟上一場完全同組
+          const L = history[n - 1];
+          [L.a, L.b].forEach(function (g) { if (key(g[0], g[1]) === key(A[0], A[1]) || key(g[0], g[1]) === key(B[0], B[1])) pen += 200; });
+        }
+        const sc = base + pen;
+        if (sc < bestScore) { bestScore = sc; best = { a: A.slice(), b: B.slice() }; }
+      });
+    });
+    return best;
+  }
+  return { next: next, stats: stats, baselineFor: baselineFor };
+})();
+if (typeof module !== 'undefined') module.exports = MatchScheduler;
+// ===== 對戰排程 結束 =====
 (function(){
   "use strict";
   var $ = function(s){ return document.querySelector(s); };
@@ -810,6 +1092,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       ? "進位後多收 $" + diff + "，可以留著當下次的球資。"
       : (diff < 0 ? "目前少收 $" + (-diff) + "，主揪會貼到錢。" : "剛好打平，沒有零頭。");
     el.tDiff.hidden = r.rows.length === 0;
+    rotOnPageUpdate();
   }
 
   function fmtDur(min){
@@ -1536,6 +1819,759 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       }
     }, function(){});
   }
+  /* ---------- 排場次（雙打、1 面場地） ---------- */
+  var RKEY = "bdsplit.rotation.v1";
+  var rotReady = false;
+  var rotOpen = false;
+  var rotCloseTimer = null;
+  var rotLastTrigger = null;
+  var rotSwapMode = false;
+  var rotSelected = null;
+  var rotConfirmReset = false;
+  var rotHasSaved = false;
+
+  var rotEl = {
+    openBtn: $("#rotOpenBtn"),
+    fab: $("#rotFab"),
+    overlay: $("#rotOverlay"),
+    sheet: $("#rotSheet"),
+    closeBtn: $("#rotCloseBtn"),
+    dateWarn: $("#rotDateWarn"),
+    dateWarnText: $("#rotDateWarnText"),
+    startTodayBtn: $("#rotStartTodayBtn"),
+    round: $("#rotRound"),
+    swapHint: $("#rotSwapHint"),
+    curMatch: $("#rotCurMatch"),
+    benchPicker: $("#rotBenchPicker"),
+    curActs: $("#rotCurActs"),
+    doneBtn: $("#rotDoneBtn"),
+    swapBtn: $("#rotSwapBtn"),
+    nextCard: $("#rotNextCard"),
+    nextLabel: $("#rotNextLabel"),
+    nextMatch: $("#rotNextMatch"),
+    rosterMeta: $("#rotRosterMeta"),
+    roster: $("#rotRoster"),
+    statsMeta: $("#rotStatsMeta"),
+    stats: $("#rotStats"),
+    undoBtn: $("#rotUndoBtn"),
+    resetBtn: $("#rotResetBtn"),
+    resetConfirm: $("#rotResetConfirm"),
+    resetCancel: $("#rotResetCancel"),
+    resetOk: $("#rotResetOk")
+  };
+
+  var rot = {
+    date: "",
+    history: [],
+    current: null,
+    next: null,
+    status: Object.create(null)
+  };
+
+  function rotRosterNames(){
+    var seen = Object.create(null), out = [];
+    people.forEach(function(p){
+      var n = (p.name || "").trim();
+      if(!n || seen[n]) return;
+      seen[n] = true;
+      out.push(n);
+    });
+    return out;
+  }
+
+  function rotIsMatchShape(m){
+    if(!m || !Array.isArray(m.a) || !Array.isArray(m.b)) return false;
+    if(m.a.length !== 2 || m.b.length !== 2) return false;
+    var four = [m.a[0], m.a[1], m.b[0], m.b[1]];
+    var seen = Object.create(null);
+    for(var i = 0; i < 4; i++){
+      if(typeof four[i] !== "string" || !four[i] || seen[four[i]]) return false;
+      seen[four[i]] = true;
+    }
+    return true;
+  }
+
+  function rotCloneMatch(m){
+    return m ? { a: [m.a[0], m.a[1]], b: [m.b[0], m.b[1]] } : null;
+  }
+
+  function rotIsMatchValid(m, activeSet){
+    if(!rotIsMatchShape(m)) return false;
+    return !!(activeSet[m.a[0]] && activeSet[m.a[1]] && activeSet[m.b[0]] && activeSet[m.b[1]]);
+  }
+
+  function rotActiveSet(names){
+    var set = Object.create(null);
+    names.forEach(function(n){
+      if(rot.status[n] && rot.status[n].active) set[n] = true;
+    });
+    return set;
+  }
+
+  function rotBuildPlayers(names){
+    var seen = Object.create(null), list = [];
+    names.forEach(function(n){
+      var st = rot.status[n];
+      list.push({
+        id: n,
+        name: n,
+        active: st ? !!st.active : true,
+        baseline: (st && typeof st.baseline === "number" && isFinite(st.baseline)) ? st.baseline : 0
+      });
+      seen[n] = true;
+    });
+    // 已從分帳頁移出、但在歷史或狀態中的人視同離場，保留統計
+    rot.history.forEach(function(m){
+      m.a.concat(m.b).forEach(function(n){
+        if(seen[n]) return;
+        var st = rot.status[n];
+        list.push({
+          id: n,
+          name: n,
+          active: false,
+          baseline: (st && typeof st.baseline === "number" && isFinite(st.baseline)) ? st.baseline : 0
+        });
+        seen[n] = true;
+      });
+    });
+    Object.keys(rot.status).forEach(function(n){
+      if(seen[n]) return;
+      var st = rot.status[n];
+      list.push({
+        id: n,
+        name: n,
+        active: false,
+        baseline: (st && typeof st.baseline === "number" && isFinite(st.baseline)) ? st.baseline : 0
+      });
+      seen[n] = true;
+    });
+    return list;
+  }
+
+  function loadRotation(){
+    rot.date = "";
+    rot.history = [];
+    rot.current = null;
+    rot.next = null;
+    rot.status = Object.create(null);
+    rotHasSaved = false;
+    try{
+      var raw = localStorage.getItem(RKEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== "object") return;
+      rotHasSaved = true;
+      rot.date = typeof d.date === "string" ? d.date : "";
+      rot.history = Array.isArray(d.history) ? d.history.filter(rotIsMatchShape).map(rotCloneMatch) : [];
+      rot.current = rotIsMatchShape(d.current) ? rotCloneMatch(d.current) : null;
+      rot.next = rotIsMatchShape(d.next) ? rotCloneMatch(d.next) : null;
+      if(d.status && typeof d.status === "object"){
+        Object.keys(d.status).forEach(function(k){
+          var v = d.status[k];
+          if(!k || !v || typeof v !== "object") return;
+          var bl = (typeof v.baseline === "number" && isFinite(v.baseline) && v.baseline >= 0) ? v.baseline : 0;
+          rot.status[k] = { active: !!v.active, baseline: bl };
+        });
+      }
+    }catch(e){}
+  }
+
+  function saveRotation(){
+    try{
+      localStorage.setItem(RKEY, JSON.stringify({
+        date: rot.date,
+        history: rot.history,
+        current: rot.current,
+        next: rot.next,
+        status: rot.status
+      }));
+      rotHasSaved = true;
+    }catch(e){}
+  }
+
+  function rotSyncRoster(forceNext){
+    var names = rotRosterNames();
+    var nameSet = Object.create(null);
+    names.forEach(function(n){ nameSet[n] = true; });
+    var changed = false;
+
+    if(!rot.date) rot.date = el.date.value || today();
+
+    // 分帳頁刪掉的人視同離場
+    Object.keys(rot.status).forEach(function(n){
+      if(!nameSet[n] && rot.status[n].active){
+        rot.status[n].active = false;
+        changed = true;
+      }
+    });
+
+    // 第一次出現的球友（含晚到者），預設在場並用 baselineFor 設定基準場數
+    var newcomers = names.filter(function(n){ return !rot.status[n]; });
+    if(newcomers.length){
+      var existingNames = names.filter(function(n){ return !!rot.status[n]; });
+      var existingPlayers = rotBuildPlayers(existingNames);
+      // 基準要把「這一場」也算進去（場上四人打完就 +1），否則晚到者會落後而被連排好幾場
+      var histNow = rot.current ? rot.history.concat([rot.current]) : rot.history;
+      var baseTarget = MatchScheduler.baselineFor(existingPlayers, histNow);
+      var stAll = MatchScheduler.stats(rotBuildPlayers(names), histNow).s;
+      newcomers.forEach(function(n){
+        var played = stAll[n] ? stAll[n].played : 0;
+        rot.status[n] = { active: true, baseline: Math.max(0, baseTarget - played) };
+      });
+      changed = true;
+    }
+
+    var activeSet = rotActiveSet(names);
+    var players = rotBuildPlayers(names);
+    var activeCount = Object.keys(activeSet).length;
+    var scheduleChanged = false;
+
+    if(activeCount < 4){
+      if(rot.current !== null || rot.next !== null){
+        rot.current = null;
+        rot.next = null;
+        scheduleChanged = true;
+      }
+      rotSwapMode = false;
+      rotSelected = null;
+    } else {
+      // 這一場裡四人都還在場就不動；有人不在場才重算
+      if(!rotIsMatchValid(rot.current, activeSet)){
+        rot.current = MatchScheduler.next(players, rot.history);
+        rotSwapMode = false;
+        rotSelected = null;
+        scheduleChanged = true;
+      }
+      // 任何名單變動或下一場無效時重算下一場
+      if(forceNext || changed || scheduleChanged || !rotIsMatchValid(rot.next, activeSet)){
+        rot.next = rot.current ? MatchScheduler.next(players, rot.history.concat([rot.current])) : null;
+        scheduleChanged = true;
+      }
+    }
+
+    if(changed || scheduleChanged || !rotHasSaved){
+      saveRotation();
+    }
+  }
+
+  function rotFmtMonthDay(s){
+    if(!s) return "";
+    var p = String(s).split("-");
+    if(p.length >= 3){
+      var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+      if(!isNaN(m) && !isNaN(d)) return m + " 月 " + d + " 日";
+    }
+    return s;
+  }
+
+  function rotRecomputeNextAfterSwap(){
+    var names = rotRosterNames();
+    var players = rotBuildPlayers(names);
+    var activeCount = Object.keys(rotActiveSet(names)).length;
+    rot.next = (rot.current && activeCount >= 4)
+      ? MatchScheduler.next(players, rot.history.concat([rot.current]))
+      : null;
+    saveRotation();
+    renderRotation();
+  }
+
+  function rotSwapSlotClick(team, idx){
+    if(!rotSwapMode || !rot.current) return;
+    if(!rotSelected){
+      rotSelected = { team: team, idx: idx };
+      renderRotation();
+      return;
+    }
+    if(rotSelected.team === team && rotSelected.idx === idx){
+      rotSelected = null;
+      renderRotation();
+      return;
+    }
+    // 場上兩位互換位置／隊伍
+    var tmp = rot.current[rotSelected.team][rotSelected.idx];
+    rot.current[rotSelected.team][rotSelected.idx] = rot.current[team][idx];
+    rot.current[team][idx] = tmp;
+    rotSelected = null;
+    rotRecomputeNextAfterSwap();
+  }
+
+  function rotPickBench(benchName){
+    if(!rotSwapMode || !rot.current || !rotSelected) return;
+    rot.current[rotSelected.team][rotSelected.idx] = benchName;
+    rotSelected = null;
+    rotRecomputeNextAfterSwap();
+  }
+
+  function rotFinishMatch(){
+    if(!rot.current) return;
+    rot.history.push(rotCloneMatch(rot.current));
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+
+    var names = rotRosterNames();
+    var activeSet = rotActiveSet(names);
+    var players = rotBuildPlayers(names);
+    var activeCount = Object.keys(activeSet).length;
+
+    if(activeCount < 4){
+      rot.current = null;
+      rot.next = null;
+    } else {
+      if(rotIsMatchValid(rot.next, activeSet)){
+        rot.current = rotCloneMatch(rot.next);
+      } else {
+        rot.current = MatchScheduler.next(players, rot.history);
+      }
+      rot.next = rot.current ? MatchScheduler.next(players, rot.history.concat([rot.current])) : null;
+    }
+    saveRotation();
+    renderRotation();
+  }
+
+  function rotToggleActive(name, makeActive){
+    var cur = rot.status[name];
+    if(!cur || !!cur.active === !!makeActive) return;
+
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+
+    var names = rotRosterNames();
+    if(makeActive){
+      // 回場前以目前在場者計算基準場數，再扣掉已打過的場數
+      var playersBefore = rotBuildPlayers(names);
+      var histNow = rot.current ? rot.history.concat([rot.current]) : rot.history;
+      var target = MatchScheduler.baselineFor(playersBefore, histNow);
+      var st = MatchScheduler.stats(playersBefore, histNow).s;
+      var played = st[name] ? st[name].played : 0;
+      cur.baseline = Math.max(0, target - played);
+      cur.active = true;
+    } else {
+      cur.active = false;
+    }
+
+    rotSyncRoster(true);
+    renderRotation();
+  }
+
+  function rotUndoLast(){
+    if(!rot.history.length) return;
+    var prev = rot.history.pop();
+    rot.current = rotCloneMatch(prev);
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+
+    var names = rotRosterNames();
+    var players = rotBuildPlayers(names);
+    var activeCount = Object.keys(rotActiveSet(names)).length;
+    rot.next = activeCount >= 4 ? MatchScheduler.next(players, rot.history.concat([rot.current])) : null;
+    saveRotation();
+    renderRotation();
+    toast("已退回上一場。");
+  }
+
+  function rotResetToday(msg){
+    rot.date = el.date.value || today();
+    rot.history = [];
+    rot.current = null;
+    rot.next = null;
+    rot.status = Object.create(null);
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+    rotSyncRoster(true);
+    saveRotation();
+    renderRotation();
+    if(msg) toast(msg);
+  }
+
+  function rotBuildTeamLine(teamKey, pair){
+    var row = document.createElement("div");
+    row.className = "rot-team";
+    pair.forEach(function(name, idx){
+      if(idx === 1){
+        var plus = document.createElement("span");
+        plus.className = "rot-plus";
+        plus.textContent = "＋";
+        row.appendChild(plus);
+      }
+      if(rotSwapMode){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rot-slot";
+        var isSel = !!(rotSelected && rotSelected.team === teamKey && rotSelected.idx === idx);
+        if(isSel) btn.classList.add("is-selected");
+        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+        btn.textContent = name;
+        btn.addEventListener("click", function(){ rotSwapSlotClick(teamKey, idx); });
+        row.appendChild(btn);
+      } else {
+        var sp = document.createElement("span");
+        sp.className = "rot-name";
+        sp.textContent = name;
+        row.appendChild(sp);
+      }
+    });
+    return row;
+  }
+
+  function renderRotation(){
+    var names = rotRosterNames();
+    var nameSet = Object.create(null);
+    names.forEach(function(n){ nameSet[n] = true; });
+    var activeSet = rotActiveSet(names);
+    var players = rotBuildPlayers(names);
+    var stMap = MatchScheduler.stats(players, rot.history).s;
+    var activeCount = Object.keys(activeSet).length;
+
+    // 日期不同提示（不自動清）
+    var pageDate = el.date.value || "";
+    var showDateWarn = !!(rot.date && pageDate && rot.date !== pageDate);
+    rotEl.dateWarn.hidden = !showDateWarn;
+    if(showDateWarn){
+      rotEl.dateWarnText.textContent = "這是 " + rotFmtMonthDay(rot.date) + " 的場次紀錄";
+    }
+
+    // (a) 這一場
+    var roundNum = rot.history.length + 1;
+    rotEl.round.textContent = "第 " + roundNum + " 場";
+    rotEl.curMatch.textContent = "";
+    rotEl.benchPicker.textContent = "";
+    rotEl.benchPicker.hidden = true;
+
+    if(!rot.current){
+      rotEl.swapHint.hidden = true;
+      rotEl.curActs.hidden = true;
+      var empty = document.createElement("p");
+      empty.className = "rot-empty";
+      empty.textContent = "在場不到 4 人，暫時排不出雙打";
+      rotEl.curMatch.appendChild(empty);
+    } else {
+      rotEl.curActs.hidden = false;
+      rotEl.doneBtn.hidden = rotSwapMode;
+      rotEl.swapBtn.textContent = rotSwapMode ? "完成" : "換人";
+      rotEl.swapBtn.className = rotSwapMode ? "btn" : "btn ghost rot-swap-btn";
+
+      if(rotSwapMode){
+        rotEl.swapHint.hidden = false;
+        if(rotSelected){
+          var picked = rot.current[rotSelected.team][rotSelected.idx];
+          rotEl.swapHint.textContent = "已選「" + picked + "」：點另一位場上球友互換，或點下方場邊球友替換";
+        } else {
+          rotEl.swapHint.textContent = "點要換掉的人（點兩位場上球友可互換隊伍）";
+        }
+      } else {
+        rotEl.swapHint.hidden = true;
+      }
+
+      rotEl.curMatch.appendChild(rotBuildTeamLine("a", rot.current.a));
+      var vs = document.createElement("div");
+      vs.className = "rot-vs";
+      vs.textContent = "對";
+      rotEl.curMatch.appendChild(vs);
+      rotEl.curMatch.appendChild(rotBuildTeamLine("b", rot.current.b));
+
+      // 換人模式中已選定場上某位時，顯示場邊可上場人選
+      if(rotSwapMode && rotSelected){
+        var onCourt = Object.create(null);
+        rot.current.a.concat(rot.current.b).forEach(function(n){ onCourt[n] = true; });
+        var bench = names.filter(function(n){ return activeSet[n] && !onCourt[n]; });
+        rotEl.benchPicker.hidden = false;
+        var title = document.createElement("p");
+        title.className = "rot-picker-title";
+        if(bench.length){
+          title.textContent = "選一位場邊在場球友上場替換：";
+          rotEl.benchPicker.appendChild(title);
+          var chips = document.createElement("div");
+          chips.className = "chips";
+          bench.forEach(function(bn){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.textContent = bn;
+            b.addEventListener("click", function(){ rotPickBench(bn); });
+            chips.appendChild(b);
+          });
+          rotEl.benchPicker.appendChild(chips);
+        } else {
+          title.textContent = "目前沒有其他在場球友，可點場上另一位互換隊伍";
+          rotEl.benchPicker.appendChild(title);
+        }
+      }
+    }
+
+    // (b) 下一場預告
+    rotEl.nextMatch.textContent = "";
+    if(rot.current && rot.next){
+      rotEl.nextCard.hidden = false;
+      rotEl.nextLabel.textContent = "下一場（第 " + (roundNum + 1) + " 場預告）";
+      var ta = document.createElement("span");
+      ta.className = "rot-next-team";
+      ta.textContent = rot.next.a[0] + " ＋ " + rot.next.a[1];
+      var nvs = document.createElement("span");
+      nvs.className = "rot-next-vs";
+      nvs.textContent = "對";
+      var tb = document.createElement("span");
+      tb.className = "rot-next-team";
+      tb.textContent = rot.next.b[0] + " ＋ " + rot.next.b[1];
+      rotEl.nextMatch.appendChild(ta);
+      rotEl.nextMatch.appendChild(nvs);
+      rotEl.nextMatch.appendChild(tb);
+    } else {
+      rotEl.nextCard.hidden = true;
+    }
+
+    // (c) 名單
+    rotEl.rosterMeta.textContent = "在場 " + activeCount + " / " + names.length + " 人";
+    rotEl.roster.textContent = "";
+    if(!names.length){
+      var noPeople = document.createElement("p");
+      noPeople.className = "hint";
+      noPeople.textContent = "目前沒有球友，先在分帳頁「球友」區加入名字。";
+      rotEl.roster.appendChild(noPeople);
+    } else {
+      names.forEach(function(n){
+        var isIn = !!activeSet[n];
+        var played = stMap[n] ? stMap[n].played : 0;
+        var row = document.createElement("div");
+        row.className = isIn ? "rot-prow" : "rot-prow is-out";
+
+        var nm = document.createElement("span");
+        nm.className = "rot-pname";
+        nm.textContent = n;
+
+        var cnt = document.createElement("span");
+        cnt.className = "rot-pcount";
+        cnt.textContent = played + " 場";
+
+        var tog = document.createElement("div");
+        tog.className = "rot-toggle";
+
+        var btnIn = document.createElement("button");
+        btnIn.type = "button";
+        btnIn.className = "chip";
+        btnIn.textContent = "在場";
+        btnIn.setAttribute("aria-pressed", isIn ? "true" : "false");
+        btnIn.addEventListener("click", function(){ rotToggleActive(n, true); });
+
+        var btnOut = document.createElement("button");
+        btnOut.type = "button";
+        btnOut.className = "chip danger";
+        btnOut.textContent = "離場";
+        btnOut.setAttribute("aria-pressed", isIn ? "false" : "true");
+        btnOut.addEventListener("click", function(){ rotToggleActive(n, false); });
+
+        tog.appendChild(btnIn);
+        tog.appendChild(btnOut);
+        row.appendChild(nm);
+        row.appendChild(cnt);
+        row.appendChild(tog);
+        rotEl.roster.appendChild(row);
+      });
+    }
+
+    // (d) 每人上場次數統計（含已移出但有打過場次的人）
+    var statList = [];
+    var statSeen = Object.create(null);
+    names.forEach(function(n, idx){
+      statSeen[n] = true;
+      statList.push({
+        name: n,
+        played: stMap[n] ? stMap[n].played : 0,
+        removed: false,
+        order: idx
+      });
+    });
+    var extraIdx = names.length;
+    Object.keys(stMap).forEach(function(n){
+      if(statSeen[n]) return;
+      if(stMap[n].played > 0){
+        statSeen[n] = true;
+        statList.push({
+          name: n,
+          played: stMap[n].played,
+          removed: true,
+          order: extraIdx++
+        });
+      }
+    });
+    statList.sort(function(x, y){
+      return (y.played - x.played) || (x.order - y.order);
+    });
+
+    rotEl.stats.textContent = "";
+    if(!statList.length){
+      rotEl.statsMeta.textContent = "";
+      var noStat = document.createElement("p");
+      noStat.className = "hint";
+      noStat.textContent = "還沒有上場紀錄。";
+      rotEl.stats.appendChild(noStat);
+    } else {
+      var maxP = statList[0].played;
+      var minP = statList[statList.length - 1].played;
+      rotEl.statsMeta.textContent = "已打 " + rot.history.length + " 場・最多 " + maxP + " 場、最少 " + minP + " 場";
+      statList.forEach(function(item){
+        var row = document.createElement("div");
+        row.className = "rot-srow";
+
+        var nm = document.createElement("span");
+        nm.className = "rot-sname";
+        nm.textContent = item.name;
+        if(item.removed){
+          var tag = document.createElement("span");
+          tag.className = "rot-sremoved";
+          tag.textContent = "（已離場／移出）";
+          nm.appendChild(tag);
+        }
+
+        var val = document.createElement("span");
+        val.className = "rot-sval";
+        val.textContent = item.played + " 場";
+
+        row.appendChild(nm);
+        row.appendChild(val);
+        rotEl.stats.appendChild(row);
+      });
+    }
+
+    // (e) 底部按鈕與確認列
+    rotEl.undoBtn.disabled = rot.history.length === 0;
+    rotEl.resetConfirm.hidden = !rotConfirmReset;
+  }
+
+  function rotPrefersReducedMotion(){
+    try{ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+    catch(e){ return false; }
+  }
+
+  function openRotation(triggerEl){
+    if(rotCloseTimer){ clearTimeout(rotCloseTimer); rotCloseTimer = null; }
+    rotLastTrigger = triggerEl || document.activeElement;
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+    rotSyncRoster(false);
+    renderRotation();
+    rotOpen = true;
+    rotEl.overlay.hidden = false;
+    document.documentElement.classList.add("rot-lock");
+    document.body.classList.add("rot-lock");
+    if(rotPrefersReducedMotion()){
+      rotEl.overlay.classList.add("is-open");
+    } else {
+      void rotEl.overlay.offsetHeight;
+      rotEl.overlay.classList.add("is-open");
+    }
+    rotEl.closeBtn.focus();
+  }
+
+  function closeRotation(){
+    if(!rotOpen) return;
+    rotOpen = false;
+    rotSwapMode = false;
+    rotSelected = null;
+    rotConfirmReset = false;
+    rotEl.overlay.classList.remove("is-open");
+    document.documentElement.classList.remove("rot-lock");
+    document.body.classList.remove("rot-lock");
+    var finish = function(){
+      rotCloseTimer = null;
+      if(!rotOpen) rotEl.overlay.hidden = true;
+    };
+    if(rotPrefersReducedMotion()){
+      finish();
+    } else {
+      rotCloseTimer = setTimeout(finish, 230);
+    }
+    if(rotLastTrigger && typeof rotLastTrigger.focus === "function"){
+      try{ rotLastTrigger.focus(); }catch(e){}
+    }
+  }
+
+  function rotUpdateFab(){
+    if(!rotEl.fab) return;
+    rotEl.fab.hidden = rotRosterNames().length < 4;
+  }
+
+  function rotOnPageUpdate(){
+    if(!rotReady) return;
+    rotUpdateFab();
+    if(rotOpen){
+      rotSyncRoster(false);
+      renderRotation();
+    }
+  }
+
+  function bindPressFeedback(root){
+    if(!root) return;
+    function getBtn(t){ return t && t.closest ? t.closest("button") : null; }
+    root.addEventListener("pointerdown", function(e){
+      var b = getBtn(e.target);
+      if(b && !b.disabled) b.classList.add("is-pressed");
+    });
+    ["pointerup","pointercancel","pointerout"].forEach(function(ev){
+      root.addEventListener(ev, function(e){
+        var b = getBtn(e.target);
+        if(b) b.classList.remove("is-pressed");
+      });
+    });
+  }
+
+  function rotInit(){
+    loadRotation();
+    rotEl.openBtn.addEventListener("click", function(){ openRotation(rotEl.openBtn); });
+    rotEl.fab.addEventListener("click", function(){ openRotation(rotEl.fab); });
+    rotEl.closeBtn.addEventListener("click", closeRotation);
+    rotEl.overlay.addEventListener("click", function(e){
+      if(e.target === rotEl.overlay) closeRotation();
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && rotOpen){
+        e.preventDefault();
+        closeRotation();
+      }
+    });
+    rotEl.startTodayBtn.addEventListener("click", function(){
+      rotResetToday("已開始今天的新場次。");
+    });
+    rotEl.doneBtn.addEventListener("click", rotFinishMatch);
+    rotEl.swapBtn.addEventListener("click", function(){
+      if(!rot.current) return;
+      if(rotSwapMode){
+        rotSwapMode = false;
+        rotSelected = null;
+        renderRotation();
+      } else {
+        rotSwapMode = true;
+        rotSelected = null;
+        rotConfirmReset = false;
+        renderRotation();
+      }
+    });
+    rotEl.undoBtn.addEventListener("click", rotUndoLast);
+    rotEl.resetBtn.addEventListener("click", function(){
+      rotConfirmReset = !rotConfirmReset;
+      renderRotation();
+    });
+    rotEl.resetCancel.addEventListener("click", function(){
+      rotConfirmReset = false;
+      renderRotation();
+    });
+    rotEl.resetOk.addEventListener("click", function(){
+      rotResetToday("場次紀錄已重新開始。");
+    });
+
+    bindPressFeedback(rotEl.overlay);
+    bindPressFeedback(rotEl.openBtn);
+    bindPressFeedback(rotEl.fab);
+
+    rotReady = true;
+    rotUpdateFab();
+  }
+
+  rotInit();
   renderRecent();
   renderVenues();
   renderHistory();
